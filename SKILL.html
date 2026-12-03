@@ -13,27 +13,46 @@ html,body{margin:0}body{display:grid;grid-template-rows:auto 1fr auto;min-height
 <li><strong>Use semantic tokens.</strong> <code>var(--bbs-text)</code>, <code>var(--bbs-surface)</code>, <code>var(--bbs-primary)</code> — never hardcode hex. If you do, the theme switch breaks.</li>
 </ol>
 <h2>3 — Component recipes</h2>
-<h3>Glass card</h3>
+<h3>Glass card (Tier 1 · Planar architectural glass)</h3>
 <pre><code class="language-css">.bbs-card {
-  background: var(--bbs-surface);
+  background: var(--bbs-glass-pane-bg);
   backdrop-filter: blur(var(--bbs-blur-strong));
-  border: 1px solid var(--bbs-border);
+  border: 1px solid var(--bbs-glass-pane-border);
   border-radius: var(--bbs-radius-xl);
   padding: var(--bbs-space-7);
-  box-shadow: var(--bbs-shadow-card);
+  box-shadow: var(--bbs-glass-pane-shadow);
 }
 </code></pre>
-<h3>Primary CTA</h3>
+<h3>Primary CTA (Tier 2 · Domed cabochon glass)</h3>
 <pre><code class="language-css">.bbs-cta {
-  background: var(--bbs-primary);
-  color: var(--bbs-primary-ink);
+  position: relative;
+  overflow: hidden;
+  background: var(--bbs-glass-primary-bg);
+  color: var(--bbs-glass-primary-ink);
+  border: 1px solid var(--bbs-glass-primary-border);
   padding: var(--bbs-space-4) var(--bbs-space-6);
   border-radius: var(--bbs-radius-pill);
   font-weight: var(--bbs-weight-emphasis);
-  box-shadow: var(--bbs-shadow-cta);
-  transition: transform var(--bbs-transition-fast);
+  box-shadow: var(--bbs-glass-primary-shadow);
+  transition: transform 0.2s var(--bbs-spring), box-shadow var(--bbs-transition-fast);
 }
-.bbs-cta:hover { transform: translateY(-4px) scale(1.02); }
+.bbs-cta::before {
+  content: &#39;&#39;;
+  position: absolute;
+  inset: 2px 12px auto 12px;
+  height: 44%;
+  border-radius: var(--bbs-radius-pill);
+  background: var(--bbs-glass-specular);
+  pointer-events: none;
+}
+.bbs-cta:hover { transform: translateY(-3px) scale(1.02); }
+</code></pre>
+<h3>Floating glass dock (built-in primitive)</h3>
+<pre><code class="language-html">&lt;div class=&quot;bbs-dock&quot; role=&quot;toolbar&quot; aria-label=&quot;Quick actions&quot;&gt;
+  &lt;button class=&quot;bbs-dock-icon active&quot; aria-label=&quot;Home&quot;&gt;…&lt;/button&gt;
+  &lt;button class=&quot;bbs-dock-icon&quot; aria-label=&quot;Notes&quot;&gt;…&lt;/button&gt;
+  &lt;a class=&quot;bbs-dock-cta&quot; href=&quot;#connect&quot;&gt;Connect Now&lt;/a&gt;
+&lt;/div&gt;
 </code></pre>
 <h3>Chip / pill</h3>
 <pre><code class="language-css">.bbs-chip {
@@ -89,6 +108,24 @@ addEventListener(&#39;keydown&#39;, (e) =&gt; {
     e.preventDefault();
     document.getElementById(&#39;theme-toggle&#39;)?.click();
   }
+});
+
+// Optional Opalite glass tint picker (active only in .theme-opalite; --bbs-heart stays Jadeite)
+const TINT_KEY = &#39;bbs-opalite-tint&#39;;
+const TINTS = [&#39;jadeite&#39;, &#39;pink&#39;, &#39;celestite&#39;];
+const applyTint = (tint) =&gt; {
+  const next = TINTS.includes(tint) ? tint : &#39;jadeite&#39;;
+  body.dataset.opaliteTint = next;
+  document.querySelectorAll(&#39;.bbs-tint-dot&#39;).forEach((dot) =&gt; {
+    const on = dot.dataset.tint === next;
+    dot.classList.toggle(&#39;active&#39;, on);
+    dot.setAttribute(&#39;aria-pressed&#39;, String(on));
+  });
+  try { localStorage.setItem(TINT_KEY, next); } catch {}
+};
+applyTint(localStorage.getItem(TINT_KEY) || &#39;jadeite&#39;);
+document.querySelectorAll(&#39;.bbs-tint-dot&#39;).forEach((dot) =&gt; {
+  dot.addEventListener(&#39;click&#39;, () =&gt; applyTint(dot.dataset.tint));
 });
 </code></pre>
 <h2>5 — Before ship, check</h2>

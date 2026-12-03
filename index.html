@@ -19,7 +19,8 @@
   .title-sub { font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: var(--bbs-weight-display); letter-spacing: var(--bbs-tracking-tight); margin: 0 0 16px; color: var(--bbs-lockup-name); line-height: 1.05; }
   .lede { color: var(--bbs-text-secondary); font-size: var(--bbs-fs-md); max-width: 60ch; line-height: var(--bbs-lh-snug); }
 
-  .toggle { position: fixed; top: 24px; right: 24px; padding: 10px 16px; border-radius: var(--bbs-radius-pill); background: var(--bbs-surface); border: 1px solid var(--bbs-border); white-space: nowrap; font-family: var(--bbs-font-body); font-size: var(--bbs-fs-xs); color: var(--bbs-text-secondary); cursor: pointer; backdrop-filter: blur(var(--bbs-blur-soft)); text-transform: uppercase; letter-spacing: var(--bbs-tracking-wide); z-index: 10; }
+  .toggle-controls { position: fixed; top: 24px; right: 24px; display: flex; align-items: center; gap: 10px; z-index: 10; }
+  .toggle { padding: 10px 16px; border-radius: var(--bbs-radius-pill); background: var(--bbs-glass-dome-bg); border: 1px solid var(--bbs-glass-dome-border); box-shadow: var(--bbs-glass-dome-shadow); white-space: nowrap; font-family: var(--bbs-font-body); font-size: var(--bbs-fs-xs); color: var(--bbs-text); cursor: pointer; backdrop-filter: blur(var(--bbs-blur-soft)); -webkit-backdrop-filter: blur(var(--bbs-blur-soft)); text-transform: uppercase; letter-spacing: var(--bbs-tracking-wide); }
 
   .section-title { font-size: var(--bbs-fs-md); font-weight: var(--bbs-weight-medium); text-transform: uppercase; letter-spacing: var(--bbs-tracking-caps); color: var(--bbs-text-muted); margin: 0 0 20px; }
   section { margin-bottom: 56px; }
@@ -29,9 +30,11 @@
   .card {
     padding: 24px;
     border-radius: var(--bbs-radius-xl);
-    background: var(--bbs-surface);
-    border: 1px solid var(--bbs-border-soft);
+    background: var(--bbs-glass-pane-bg);
+    border: 1px solid var(--bbs-glass-pane-border);
+    box-shadow: var(--bbs-glass-pane-shadow);
     backdrop-filter: blur(var(--bbs-blur-soft));
+    -webkit-backdrop-filter: blur(var(--bbs-blur-soft));
     text-decoration: none;
     color: inherit;
     display: grid; gap: 10px;
@@ -56,7 +59,15 @@
 </style>
 </head>
 <body class="bbs theme-labradorite">
-  <button class="toggle" id="toggle">switch theme</button>
+  <div class="toggle-controls">
+    <div class="bbs-tint-picker" role="group" aria-label="Opalite glass tint">
+      <span>tint</span>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--jadeite active" data-tint="jadeite" aria-label="Jadeite glass tint" aria-pressed="true"></button>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--pink" data-tint="pink" aria-label="Soft Pink glass tint" aria-pressed="false"></button>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--celestite" data-tint="celestite" aria-label="Celestite glass tint" aria-pressed="false"></button>
+    </div>
+    <button class="toggle" id="toggle">switch theme</button>
+  </div>
 
   <header>
     <a class="bbs-signature bbs-signature--lg hero-sig" href="https://builtbystephen.me"><span class="bbs-heart"></span></a>
@@ -183,6 +194,19 @@
   const apply = (th) => { [...body.classList].forEach(c => c.startsWith('theme-') && body.classList.remove(c)); body.classList.add(th); try { localStorage.setItem('bbs-theme', th); } catch {} };
   apply(cy.includes(localStorage.getItem('bbs-theme')) ? localStorage.getItem('bbs-theme') : 'theme-labradorite');
   t.addEventListener('click', () => { const cur = cy.find(c => body.classList.contains(c)) || cy[0]; apply(cy[(cy.indexOf(cur) + 1) % cy.length]); });
+  const TINTS = ['jadeite', 'pink', 'celestite'];
+  const applyTint = (tint) => {
+    const next = TINTS.includes(tint) ? tint : 'jadeite';
+    body.dataset.opaliteTint = next;
+    document.querySelectorAll('.bbs-tint-dot').forEach(dot => {
+      const on = dot.dataset.tint === next;
+      dot.classList.toggle('active', on);
+      dot.setAttribute('aria-pressed', String(on));
+    });
+    try { localStorage.setItem('bbs-opalite-tint', next); } catch {}
+  };
+  applyTint(localStorage.getItem('bbs-opalite-tint') || 'jadeite');
+  document.querySelectorAll('.bbs-tint-dot').forEach(dot => dot.addEventListener('click', () => applyTint(dot.dataset.tint)));
 </script>
 </body>
 </html>

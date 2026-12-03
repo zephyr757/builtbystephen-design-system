@@ -89,6 +89,7 @@
 
   /* ---------- Transitions ---------- */
   --bbs-ease:           cubic-bezier(0.23, 1, 0.32, 1); /* @kind other */
+  --bbs-spring:         cubic-bezier(0.34, 1.4, 0.64, 1); /* @kind other */
   --bbs-transition-fast: 0.35s var(--bbs-ease);
   --bbs-transition-base: 0.6s  var(--bbs-ease);
 
@@ -346,6 +347,47 @@
   --bbs-elev-raised:     var(--labradorite-elev-raised);
   --bbs-elev-floating:   var(--labradorite-elev-floating);
   --bbs-elev-glow:       var(--labradorite-glow-card);
+
+  /* Hybrid 2-Tier Tactile Glass — Planar panes + Domed cabochon actions */
+  --bbs-glass-accent-rgb:    255, 0, 128;
+  --bbs-glass-accent-solid:  var(--neon-kiss);
+  --bbs-glass-primary-ink:   #ffffff;
+  --bbs-glass-divider:       rgba(4, 255, 178, 0.72);
+  --bbs-glass-pane-bg:       linear-gradient(180deg, rgba(24, 20, 66, 0.68) 0%, rgba(14, 12, 44, 0.62) 100%);
+  --bbs-glass-pane-border:   rgba(4, 255, 178, 0.36);
+  --bbs-glass-pane-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 8px 22px -8px rgba(0, 0, 0, 0.50);
+  --bbs-glass-dome-bg:       linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 12, 48, 0.52) 55%, rgba(0, 255, 255, 0.08) 100%);
+  --bbs-glass-dome-border:   rgba(4, 255, 178, 0.40);
+  --bbs-glass-dome-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.45),
+    inset 0 6px 12px rgba(255, 255, 255, 0.07),
+    inset 0 -3.5px 8px rgba(0, 0, 0, 0.48),
+    inset 0 -1px 1px rgba(0, 255, 255, 0.32),
+    0 14px 32px -8px rgba(0, 0, 0, 0.60),
+    0 0 24px -6px rgba(255, 0, 128, 0.24);
+  --bbs-glass-primary-bg:    linear-gradient(180deg, rgba(255, 58, 158, 0.85) 0%, rgba(255, 0, 128, 0.88) 55%, rgba(196, 0, 108, 0.86) 100%);
+  --bbs-glass-primary-border: rgba(255, 210, 235, 0.68);
+  --bbs-glass-primary-shadow:
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.60),
+    inset 0 -3.5px 6px rgba(40, 0, 24, 0.40),
+    0 12px 30px -4px rgba(255, 0, 128, 0.55),
+    0 0 26px rgba(255, 0, 128, 0.28);
+  --bbs-glass-recess-bg:     linear-gradient(180deg, rgba(8, 5, 28, 0.60) 0%, rgba(20, 18, 60, 0.38) 100%);
+  --bbs-glass-recess-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 -1.5px 2px rgba(4, 255, 178, 0.32),
+    inset 0 0 0 1px rgba(255, 0, 128, 0.28),
+    0 4px 16px rgba(0, 0, 0, 0.40);
+  --bbs-glass-specular:      linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 100%);
+  --bbs-knob-off-bg:         linear-gradient(180deg, #2a2454 0%, #161233 100%);
+  --bbs-knob-off-shadow:     inset 0 1px 1px rgba(255, 255, 255, 0.26), 0 4px 10px rgba(0, 0, 0, 0.55);
+  --bbs-knob-on-bg:          linear-gradient(180deg, #ff5cb0 0%, #ff0080 100%);
+  --bbs-knob-on-shadow:      inset 0 1.5px 1px rgba(255, 255, 255, 0.62), 0 0 18px rgba(255, 0, 128, 0.70);
+  --bbs-dock-cta-bg:         linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(230, 238, 255, 0.86) 100%);
+  --bbs-dock-cta-ink:        var(--obsidian);
 }
 
 .theme-opalite {
@@ -389,6 +431,81 @@
   --bbs-elev-raised:     var(--opalite-elev-raised);
   --bbs-elev-floating:   var(--opalite-elev-floating);
   --bbs-elev-glow:       var(--opalite-shadow-card);
+
+  /* Hybrid 2-Tier Tactile Glass — Planar panes + Domed cabochon actions.
+     Opalite defaults to Jadeite glass tint; users may switch to Soft Pink or Celestite
+     via data-opalite-tint (or .tint-*). --bbs-heart remains locked to --bbs-jadeite. */
+  --bbs-glass-accent-rgb:    59, 195, 166;
+  --bbs-glass-accent-solid:  var(--bbs-jadeite);
+  --bbs-glass-primary-ink:   #14332d;
+  --bbs-glass-divider:       rgba(var(--bbs-glass-accent-rgb), 0.74);
+  --bbs-glass-pane-bg:       linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(246, 250, 252, 0.40) 100%);
+  --bbs-glass-pane-border:   rgba(255, 255, 255, 0.84);
+  --bbs-glass-pane-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(45, 27, 61, 0.04),
+    0 6px 18px -6px rgba(45, 27, 61, 0.09),
+    0 1px 3px rgba(45, 27, 61, 0.05);
+  --bbs-glass-dome-bg:       linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0.46) 100%);
+  --bbs-glass-dome-border:   rgba(255, 255, 255, 0.88);
+  --bbs-glass-dome-shadow:
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.98),
+    inset 0 7px 14px rgba(255, 255, 255, 0.34),
+    inset 0 -3.5px 7px rgba(45, 27, 61, 0.08),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.88),
+    inset 2px 0 3px rgba(255, 255, 255, 0.55),
+    inset -2px 0 3px rgba(255, 255, 255, 0.55),
+    0 12px 28px -6px rgba(45, 27, 61, 0.13),
+    0 3px 8px -2px rgba(45, 27, 61, 0.07);
+  --bbs-glass-primary-bg:    linear-gradient(180deg, rgba(var(--bbs-glass-accent-rgb), 0.56) 0%, rgba(var(--bbs-glass-accent-rgb), 0.80) 54%, rgba(var(--bbs-glass-accent-rgb), 0.62) 100%);
+  --bbs-glass-primary-border: rgba(255, 255, 255, 0.68);
+  --bbs-glass-primary-shadow:
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.82),
+    inset 0 7px 14px rgba(255, 255, 255, 0.28),
+    inset 0 -3.5px 7px rgba(20, 45, 42, 0.18),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.55),
+    0 12px 26px -6px rgba(var(--bbs-glass-accent-rgb), 0.48),
+    0 4px 10px -2px rgba(var(--bbs-glass-accent-rgb), 0.28);
+  --bbs-glass-recess-bg:     linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.52) 100%);
+  --bbs-glass-recess-shadow:
+    inset 0 2px 5px rgba(45, 27, 61, 0.09),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.72),
+    0 3px 10px -4px rgba(45, 27, 61, 0.06);
+  --bbs-glass-specular:      linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 100%);
+  --bbs-knob-off-bg:         linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+  --bbs-knob-off-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    0 4px 10px rgba(45, 27, 61, 0.16),
+    0 1px 3px rgba(45, 27, 61, 0.10);
+  --bbs-knob-on-bg:          linear-gradient(180deg, color-mix(in oklab, var(--bbs-glass-accent-solid) 86%, #ffffff) 0%, var(--bbs-glass-accent-solid) 100%);
+  --bbs-knob-on-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    0 5px 14px rgba(var(--bbs-glass-accent-rgb), 0.50),
+    0 2px 4px rgba(45, 27, 61, 0.14);
+  --bbs-dock-cta-bg:         linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(242, 248, 250, 0.72) 100%);
+  --bbs-dock-cta-ink:        var(--ink-well);
+}
+
+/* Opalite glass tint options — active only in .theme-opalite.
+   --bbs-heart stays locked to --bbs-jadeite regardless of tint. */
+.theme-opalite[data-opalite-tint="jadeite"],
+.theme-opalite.tint-jadeite {
+  --bbs-glass-accent-rgb:    59, 195, 166;
+  --bbs-glass-accent-solid:  var(--bbs-jadeite);
+  --bbs-glass-primary-ink:   #14332d;
+}
+.theme-opalite[data-opalite-tint="pink"],
+.theme-opalite.tint-pink {
+  --bbs-glass-accent-rgb:    255, 154, 193;
+  --bbs-glass-accent-solid:  #ff8cb9;
+  --bbs-glass-primary-ink:   var(--ink-well);
+}
+.theme-opalite[data-opalite-tint="celestite"],
+.theme-opalite.tint-celestite {
+  --bbs-glass-accent-rgb:    128, 174, 245;
+  --bbs-glass-accent-solid:  #7eaef5;
+  --bbs-glass-primary-ink:   #1d2440;
 }
 
 /* Jadeite — monochrome dark. Single-hue jadeite on a deep jadeite near-black. */
@@ -434,6 +551,47 @@
   --bbs-elev-raised:     var(--jadeite-elev-raised);
   --bbs-elev-floating:   var(--jadeite-elev-floating);
   --bbs-elev-glow:       var(--jadeite-glow-card);
+
+  /* Hybrid 2-Tier Tactile Glass — Monochrome Jadeite */
+  --bbs-glass-accent-rgb:    59, 195, 166;
+  --bbs-glass-accent-solid:  var(--bbs-jadeite);
+  --bbs-glass-primary-ink:   #03140f;
+  --bbs-glass-divider:       rgba(4, 255, 178, 0.65);
+  --bbs-glass-pane-bg:       linear-gradient(180deg, rgba(16, 48, 41, 0.64) 0%, rgba(9, 30, 26, 0.58) 100%);
+  --bbs-glass-pane-border:   rgba(4, 255, 178, 0.34);
+  --bbs-glass-pane-shadow:
+    inset 0 1px 0 rgba(234, 255, 247, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+    0 8px 20px -8px rgba(0, 0, 0, 0.45);
+  --bbs-glass-dome-bg:       linear-gradient(180deg, rgba(207, 245, 235, 0.13) 0%, rgba(11, 36, 31, 0.46) 55%, rgba(4, 255, 178, 0.09) 100%);
+  --bbs-glass-dome-border:   rgba(4, 255, 178, 0.36);
+  --bbs-glass-dome-shadow:
+    inset 0 2px 2px rgba(234, 255, 247, 0.44),
+    inset 0 6px 12px rgba(234, 255, 247, 0.08),
+    inset 0 -3.5px 8px rgba(0, 0, 0, 0.46),
+    inset 0 -1px 1px rgba(4, 255, 178, 0.30),
+    0 14px 32px -8px rgba(0, 0, 0, 0.55),
+    0 0 22px -6px rgba(4, 255, 178, 0.18);
+  --bbs-glass-primary-bg:    linear-gradient(180deg, rgba(4, 255, 178, 0.80) 0%, rgba(59, 195, 166, 0.88) 58%, rgba(28, 152, 126, 0.85) 100%);
+  --bbs-glass-primary-border: rgba(234, 255, 247, 0.65);
+  --bbs-glass-primary-shadow:
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.70),
+    inset 0 -3.5px 6px rgba(4, 24, 18, 0.38),
+    0 12px 28px -4px rgba(4, 255, 178, 0.38),
+    0 0 24px rgba(4, 255, 178, 0.22);
+  --bbs-glass-recess-bg:     linear-gradient(180deg, rgba(2, 14, 11, 0.55) 0%, rgba(11, 36, 31, 0.36) 100%);
+  --bbs-glass-recess-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.50),
+    inset 0 -1.5px 2px rgba(4, 255, 178, 0.30),
+    inset 0 0 0 1px rgba(59, 195, 166, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+  --bbs-glass-specular:      linear-gradient(180deg, rgba(234, 255, 247, 0.46) 0%, rgba(234, 255, 247, 0) 100%);
+  --bbs-knob-off-bg:         linear-gradient(180deg, #1b433a 0%, #0d2621 100%);
+  --bbs-knob-off-shadow:     inset 0 1px 1px rgba(234, 255, 247, 0.30), 0 4px 10px rgba(0, 0, 0, 0.50);
+  --bbs-knob-on-bg:          linear-gradient(180deg, #74ffd2 0%, #04ffb2 100%);
+  --bbs-knob-on-shadow:      inset 0 1.5px 1px rgba(255, 255, 255, 0.75), 0 0 18px rgba(4, 255, 178, 0.65);
+  --bbs-dock-cta-bg:         linear-gradient(180deg, rgba(234, 255, 247, 0.94) 0%, rgba(190, 246, 230, 0.86) 100%);
+  --bbs-dock-cta-ink:        #04150f;
 }
 
 /* Quartz — light, high-contrast, evidence/print/e-reader mode.
@@ -485,6 +643,30 @@
   --bbs-elev-raised:     var(--quartz-elev-raised);
   --bbs-elev-floating:   var(--quartz-elev-floating);
   --bbs-elev-glow:       var(--quartz-elev-raised);
+
+  /* Hybrid 2-Tier Tactile Glass — Quartz AAA / print fallbacks (zero blur, zero specular) */
+  --bbs-glass-accent-rgb:    21, 112, 92;
+  --bbs-glass-accent-solid:  var(--jadeite-deep);
+  --bbs-glass-primary-ink:   var(--clear-quartz);
+  --bbs-glass-divider:       var(--quartz-border);
+  --bbs-glass-pane-bg:       var(--clear-quartz);
+  --bbs-glass-pane-border:   var(--quartz-border);
+  --bbs-glass-pane-shadow:   var(--quartz-elev-raised);
+  --bbs-glass-dome-bg:       var(--clear-quartz);
+  --bbs-glass-dome-border:   var(--quartz-border);
+  --bbs-glass-dome-shadow:   inset 0 0 0 1px var(--quartz-surface-soft), 0 1px 2px rgba(17, 24, 22, 0.08);
+  --bbs-glass-primary-bg:    var(--jadeite-deep);
+  --bbs-glass-primary-border: var(--jadeite-ink);
+  --bbs-glass-primary-shadow: 0 1px 2px rgba(17, 24, 22, 0.14);
+  --bbs-glass-recess-bg:     var(--quartz-surface-soft);
+  --bbs-glass-recess-shadow: inset 0 1px 2px rgba(17, 24, 22, 0.10), 0 0 0 1px var(--quartz-border);
+  --bbs-glass-specular:      none;
+  --bbs-knob-off-bg:         var(--clear-quartz);
+  --bbs-knob-off-shadow:     0 0 0 1.5px var(--slate-quartz), 0 1px 2px rgba(17, 24, 22, 0.12);
+  --bbs-knob-on-bg:          var(--jadeite-deep);
+  --bbs-knob-on-shadow:      0 1px 3px rgba(17, 24, 22, 0.20);
+  --bbs-dock-cta-bg:         var(--clear-quartz);
+  --bbs-dock-cta-ink:        var(--graphite-quartz);
 }
 
 .bbs.theme-quartz {
@@ -758,9 +940,136 @@
   transition: transform var(--bbs-transition-fast), border-color var(--bbs-transition-fast), color var(--bbs-transition-fast);
 }
 .bbs-back:hover { transform: translateY(-2px); border-color: var(--bbs-glow); color: var(--bbs-text); }
+
+/* =========================================================
+   Opalite Tint Picker — optional user-facing glass tint selector
+   Visible only when .theme-opalite is active (or always with .bbs-tint-picker--always).
+   Persist selection in localStorage under 'bbs-opalite-tint'.
+   ========================================================= */
+.bbs-tint-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--bbs-radius-pill);
+  background: var(--bbs-glass-pane-bg);
+  border: 1px solid var(--bbs-glass-pane-border);
+  box-shadow: var(--bbs-glass-pane-shadow);
+  backdrop-filter: blur(var(--bbs-blur-soft));
+  -webkit-backdrop-filter: blur(var(--bbs-blur-soft));
+  font-family: var(--bbs-font-body);
+  font-size: var(--bbs-fs-2xs);
+  font-weight: var(--bbs-weight-emphasis);
+  letter-spacing: var(--bbs-tracking-wide);
+  text-transform: uppercase;
+  color: var(--bbs-text-muted);
+  transition: opacity var(--bbs-transition-fast), transform var(--bbs-transition-fast);
+}
+body:not(.theme-opalite) .bbs-tint-picker:not(.bbs-tint-picker--always) {
+  display: none;
+}
+body:not(.theme-opalite) .bbs-tint-picker--always {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.bbs-tint-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s var(--bbs-spring), box-shadow 0.2s var(--bbs-ease);
+}
+.bbs-tint-dot:hover { transform: scale(1.14); }
+.bbs-tint-dot.active,
+.bbs-tint-dot[aria-pressed="true"] {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 2px var(--bbs-text);
+}
+.bbs-tint-dot--jadeite   { background: var(--bbs-jadeite); }
+.bbs-tint-dot--pink      { background: var(--soft-pink); }
+.bbs-tint-dot--celestite { background: var(--celestite); }
+
+/* =========================================================
+   Floating Glass Dock — Hybrid 2-Tier primitive
+   Planar glass tray + recessed circular icon wells + domed CTA.
+   ========================================================= */
+.bbs-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 14px;
+  border-radius: var(--bbs-radius-pill);
+  background: var(--bbs-glass-pane-bg);
+  border: 1.5px solid var(--bbs-glass-pane-border);
+  box-shadow: var(--bbs-glass-pane-shadow);
+  backdrop-filter: blur(var(--bbs-blur-strong));
+  -webkit-backdrop-filter: blur(var(--bbs-blur-strong));
+}
+.bbs-dock-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--bbs-glass-pane-border);
+  background: var(--bbs-glass-recess-bg);
+  box-shadow: var(--bbs-glass-recess-shadow);
+  color: var(--bbs-text-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s var(--bbs-spring), color var(--bbs-transition-fast), box-shadow var(--bbs-transition-fast), background var(--bbs-transition-fast);
+}
+.bbs-dock-icon:hover { color: var(--bbs-text); transform: translateY(-2px); }
+.bbs-dock-icon.active,
+.bbs-dock-icon[aria-current="page"] {
+  background: var(--bbs-glass-primary-bg);
+  color: var(--bbs-glass-primary-ink);
+  border-color: var(--bbs-glass-primary-border);
+  box-shadow: var(--bbs-glass-primary-shadow);
+}
+.bbs-dock-icon svg { width: 20px; height: 20px; }
+.bbs-dock-cta {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: var(--bbs-radius-pill);
+  border: 1.5px solid var(--bbs-glass-dome-border);
+  background: var(--bbs-dock-cta-bg);
+  color: var(--bbs-dock-cta-ink);
+  font-family: var(--bbs-font-body);
+  font-size: var(--bbs-fs-sm);
+  font-weight: var(--bbs-weight-emphasis);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--bbs-glass-dome-shadow);
+  transition: transform 0.2s var(--bbs-spring), box-shadow var(--bbs-transition-fast);
+}
+.bbs-dock-cta::before {
+  content: '';
+  position: absolute;
+  inset: 2px 12px auto 12px;
+  height: 44%;
+  border-radius: var(--bbs-radius-pill);
+  background: var(--bbs-glass-specular);
+  pointer-events: none;
+}
+.bbs-dock-cta:hover { transform: translateY(-2px); }
+.bbs-dock-cta:active { transform: translateY(1px) scale(0.98); }
+.theme-quartz .bbs-dock-cta::before { display: none; }
+
 @media print {
   .bbs-back,
   .bbs-no-print,
+  .bbs-tint-picker,
+  .bbs-dock,
   .page-nav,
   .toggle,
   .toggle-ui,

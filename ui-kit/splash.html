@@ -16,18 +16,26 @@
   .page-nav {
     position: fixed; top: 24px; right: clamp(20px, 4vw, 56px);
     z-index: 10;
+    display: flex; align-items: center; gap: 10px;
   }
   .theme-toggle {
+    position: relative; overflow: hidden;
     display: inline-flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px;
+    width: 44px; height: 44px;
     border-radius: 50%;
-    background: var(--bbs-surface);
-    border: 1px solid var(--bbs-border);
+    background: var(--bbs-glass-dome-bg);
+    border: 1px solid var(--bbs-glass-dome-border);
+    box-shadow: var(--bbs-glass-dome-shadow);
     backdrop-filter: blur(var(--bbs-blur-soft));
+    -webkit-backdrop-filter: blur(var(--bbs-blur-soft));
     cursor: pointer;
-    color: var(--bbs-text-secondary);
+    color: var(--bbs-text);
     font-size: 1rem;
-    transition: transform var(--bbs-transition-fast);
+    transition: transform 0.2s var(--bbs-spring), box-shadow var(--bbs-transition-fast);
+  }
+  .theme-toggle::before {
+    content: ''; position: absolute; inset: 2px 6px auto 6px; height: 44%;
+    border-radius: 50%; background: var(--bbs-glass-specular); pointer-events: none;
   }
   .theme-toggle:hover { transform: translateY(-2px); }
 
@@ -73,35 +81,47 @@
   }
 
   .nav-pills {
-    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
   }
   .nav-pill {
+    position: relative; overflow: hidden;
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 22px;
+    padding: 13px 24px;
     border-radius: var(--bbs-radius-pill);
-    background: color-mix(in oklab, var(--bbs-primary) 12%, var(--bbs-surface-soft));
-    border: 1px solid color-mix(in oklab, var(--bbs-primary) 40%, transparent);
+    background: var(--bbs-glass-dome-bg);
+    border: 1px solid var(--bbs-glass-dome-border);
+    box-shadow: var(--bbs-glass-dome-shadow);
+    backdrop-filter: blur(var(--bbs-blur-soft));
+    -webkit-backdrop-filter: blur(var(--bbs-blur-soft));
     color: var(--bbs-text);
     font-size: var(--bbs-fs-sm);
     font-weight: var(--bbs-weight-emphasis);
     text-decoration: none;
-    transition: transform var(--bbs-transition-fast), border-color var(--bbs-transition-fast), box-shadow var(--bbs-transition-fast);
+    transition: transform 0.2s var(--bbs-spring), border-color var(--bbs-transition-fast), box-shadow var(--bbs-transition-fast), filter 0.2s ease;
   }
-  .nav-pill i { color: var(--bbs-primary); }
+  .nav-pill::before {
+    content: ''; position: absolute; inset: 2px 12px auto 12px; height: 44%;
+    border-radius: var(--bbs-radius-pill); background: var(--bbs-glass-specular); pointer-events: none;
+  }
+  .nav-pill i { color: var(--bbs-glass-accent-solid); }
   .nav-pill:hover {
-    transform: translateY(-2px);
-    border-color: var(--bbs-primary);
-    box-shadow: 0 0 20px color-mix(in oklab, var(--bbs-primary) 40%, transparent);
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.04);
+    border-color: var(--bbs-glass-primary-border);
+    box-shadow: var(--bbs-glass-dome-shadow), 0 0 22px rgba(var(--bbs-glass-accent-rgb), 0.28);
   }
+  .nav-pill:active { transform: translateY(1px) scale(0.98); }
 
-  /* Footer */
+  /* Footer (Tier 1 planar glass) */
   .glass-footer {
     margin-top: auto;   /* sits after the content; pinned to the bottom only when the page is short */
     padding: 24px;
     text-align: center;
-    border-top: 1px solid var(--bbs-border-soft);
+    border-top: 1px solid var(--bbs-glass-pane-border);
     backdrop-filter: blur(var(--bbs-blur-soft));
-    background: var(--bbs-surface-soft);
+    -webkit-backdrop-filter: blur(var(--bbs-blur-soft));
+    background: var(--bbs-glass-pane-bg);
+    box-shadow: var(--bbs-glass-pane-shadow);
   }
   .glass-footer a {
     color: var(--bbs-text-secondary);
@@ -125,6 +145,12 @@
 <body class="bbs theme-labradorite">
   <a class="bbs-back" href="../index.html" style="position:fixed; top:24px; left:clamp(20px, 4vw, 56px); z-index:10; margin:0;">← design system</a>
   <nav class="page-nav">
+    <div class="bbs-tint-picker" role="group" aria-label="Opalite glass tint">
+      <span>tint</span>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--jadeite active" data-tint="jadeite" aria-label="Jadeite glass tint" aria-pressed="true"></button>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--pink" data-tint="pink" aria-label="Soft Pink glass tint" aria-pressed="false"></button>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--celestite" data-tint="celestite" aria-label="Celestite glass tint" aria-pressed="false"></button>
+    </div>
     <button class="theme-toggle" id="theme-toggle" aria-label="toggle theme">
       <i id="ico" class="fas fa-moon"></i>
     </button>
@@ -173,6 +199,23 @@
   btn.addEventListener('click', () => { const cy = ['theme-labradorite','theme-opalite','theme-jadeite','theme-quartz']; const cur = cy.find(c => body.classList.contains(c)) || cy[0]; apply(cy[(cy.indexOf(cur) + 1) % cy.length]); });
   addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 't') { e.preventDefault(); btn.click(); }
+  });
+
+  // Opalite glass tint picker (active only in .theme-opalite; --bbs-heart stays Jadeite)
+  const TINTS = ['jadeite', 'pink', 'celestite'];
+  const applyTint = (tint) => {
+    const val = TINTS.includes(tint) ? tint : 'jadeite';
+    body.dataset.opaliteTint = val;
+    document.querySelectorAll('.bbs-tint-dot').forEach(dot => {
+      const on = dot.getAttribute('data-tint') === val;
+      dot.classList.toggle('active', on);
+      dot.setAttribute('aria-pressed', String(on));
+    });
+    try { localStorage.setItem('bbs-opalite-tint', val); } catch {}
+  };
+  applyTint(localStorage.getItem('bbs-opalite-tint') || 'jadeite');
+  document.querySelectorAll('.bbs-tint-dot').forEach(dot => {
+    dot.addEventListener('click', () => applyTint(dot.getAttribute('data-tint')));
   });
 </script>
 </body>

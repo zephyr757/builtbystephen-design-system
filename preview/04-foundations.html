@@ -114,7 +114,8 @@
   .g.opal p, .g.opal code { color: var(--ink-well); }
   .g.jade p, .g.jade code { color: var(--jadeite-haze); }
 
-  .toggle { position: fixed; top: 24px; right: 24px; z-index: 40; padding: 8px 14px; border-radius: var(--bbs-radius-pill); background: var(--bbs-surface); border: 1px solid var(--bbs-border); font-family: var(--bbs-font-body); font-size: var(--bbs-fs-xs); color: var(--bbs-text-secondary); cursor: pointer; backdrop-filter: blur(var(--bbs-blur-soft)); text-transform: uppercase; letter-spacing: var(--bbs-tracking-wide); }
+  .toggle-controls { position: fixed; top: 24px; right: 24px; z-index: 40; display: flex; align-items: center; gap: 10px; }
+  .toggle { padding: 8px 14px; border-radius: var(--bbs-radius-pill); background: var(--bbs-glass-dome-bg); border: 1px solid var(--bbs-glass-dome-border); box-shadow: var(--bbs-glass-dome-shadow); font-family: var(--bbs-font-body); font-size: var(--bbs-fs-xs); color: var(--bbs-text); cursor: pointer; backdrop-filter: blur(var(--bbs-blur-soft)); -webkit-backdrop-filter: blur(var(--bbs-blur-soft)); text-transform: uppercase; letter-spacing: var(--bbs-tracking-wide); }
   a { color: var(--bbs-glow); }
   a:hover { color: var(--bbs-text); }
 
@@ -132,7 +133,15 @@
 </head>
 <body class="bbs theme-labradorite">
   <a class="bbs-back" href="../index.html">← design system</a>
-  <button class="toggle" id="toggle">switch theme</button>
+  <div class="toggle-controls">
+    <div class="bbs-tint-picker" role="group" aria-label="Opalite glass tint">
+      <span>tint</span>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--jadeite active" data-tint="jadeite" aria-label="Jadeite glass tint" aria-pressed="true"></button>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--pink" data-tint="pink" aria-label="Soft Pink glass tint" aria-pressed="false"></button>
+      <button type="button" class="bbs-tint-dot bbs-tint-dot--celestite" data-tint="celestite" aria-label="Celestite glass tint" aria-pressed="false"></button>
+    </div>
+    <button class="toggle" id="toggle">switch theme</button>
+  </div>
   <h1>Foundations</h1>
   <p class="lede">The measurements everything else is built on: spacing, radii, elevation, blur, surfaces, focus, and motion. 8pt grid keeps the rhythm; soft radii keep it feeling like glass; elevation is a neon bloom in labradorite and a pastel drop shadow in opalite.</p>
 
@@ -282,8 +291,26 @@
   </section>
 
   <section>
-    <h2>Glass recipes</h2>
+    <h2>Glass recipes — Hybrid 2-Tier Physics</h2>
+    <p class="note">Containers and chrome stay planar architectural glass (<code>--bbs-glass-pane-*</code>) so domed cabochon actions (<code>--bbs-glass-dome-*</code>, <code>--bbs-glass-primary-*</code>) immediately read as pressable. Toggles and dock icon buttons sit inside recessed etched wells (<code>--bbs-glass-recess-*</code>). In Opalite, users may tint the glass accent (Jadeite default, Soft Pink, or Celestite) while <code>--bbs-heart</code> stays locked to Jadeite. Quartz drops all blur and specular highlights for WCAG AAA and print.</p>
     <div class="glass-row">
+      <div class="g" style="background:var(--bbs-glass-pane-bg);border:1px solid var(--bbs-glass-pane-border);box-shadow:var(--bbs-glass-pane-shadow);backdrop-filter:blur(var(--bbs-blur-strong));-webkit-backdrop-filter:blur(var(--bbs-blur-strong));">
+        <h3>Tier 1 · Planar Pane</h3>
+        <p style="color:var(--bbs-text-secondary)">Flat frosted glass slabs with crisp 1px top highlights. Used for cards, inputs, nav bars, footers, and dock trays.</p>
+        <code style="color:var(--bbs-text-muted)">--bbs-glass-pane-bg · -border · -shadow</code>
+      </div>
+      <div class="g" style="background:var(--bbs-glass-dome-bg);border:1px solid var(--bbs-glass-dome-border);box-shadow:var(--bbs-glass-dome-shadow);backdrop-filter:blur(var(--bbs-blur-soft));-webkit-backdrop-filter:blur(var(--bbs-blur-soft));">
+        <h3>Tier 2 · Domed Cabochon</h3>
+        <p style="color:var(--bbs-text-secondary)">Molded convex bevels and top specular sheen. Reserved for focal pressable pills, primary CTAs, and active segments.</p>
+        <code style="color:var(--bbs-text-muted)">--bbs-glass-dome-* · --bbs-glass-primary-*</code>
+      </div>
+      <div class="g" style="background:var(--bbs-glass-recess-bg);border:1px solid var(--bbs-glass-pane-border);box-shadow:var(--bbs-glass-recess-shadow);backdrop-filter:blur(var(--bbs-blur-soft));-webkit-backdrop-filter:blur(var(--bbs-blur-soft));">
+        <h3>Recessed Well</h3>
+        <p style="color:var(--bbs-text-secondary)">Carved inset tracks for toggle switches and circular dock icon buttons, paired with physical satin pucks.</p>
+        <code style="color:var(--bbs-text-muted)">--bbs-glass-recess-* · --bbs-knob-*</code>
+      </div>
+    </div>
+    <div class="glass-row" style="margin-top:20px">
       <div class="g labra">
         <h3>Labradorite glass</h3>
         <p>Low opacity, strong blur, neon border. Dramatic.</p>
@@ -291,8 +318,8 @@
       </div>
       <div class="g opal">
         <h3>Opalite glass</h3>
-        <p>Higher opacity, softer blur, pastel border. Dreamy.</p>
-        <code>bg 0.78 · blur 16px · border pink 0.35</code>
+        <p>Higher opacity, softer blur, user-tintable accent (jadeite / pink / celestite).</p>
+        <code>data-opalite-tint="jadeite | pink | celestite"</code>
       </div>
       <div class="g jade">
         <h3>Jadeite glass</h3>
@@ -307,6 +334,19 @@
   const apply = (th) => { [...body.classList].forEach(c => c.startsWith('theme-') && body.classList.remove(c)); body.classList.add(th); try { localStorage.setItem('bbs-theme', th); } catch {} };
   apply(['theme-labradorite','theme-opalite','theme-jadeite','theme-quartz'].includes(localStorage.getItem('bbs-theme')) ? localStorage.getItem('bbs-theme') : 'theme-labradorite');
   t.addEventListener('click', () => { const cy = ['theme-labradorite','theme-opalite','theme-jadeite','theme-quartz']; const cur = cy.find(c => body.classList.contains(c)) || cy[0]; apply(cy[(cy.indexOf(cur) + 1) % cy.length]); });
+  const TINTS = ['jadeite', 'pink', 'celestite'];
+  const applyTint = (tint) => {
+    const next = TINTS.includes(tint) ? tint : 'jadeite';
+    body.dataset.opaliteTint = next;
+    document.querySelectorAll('.bbs-tint-dot').forEach(dot => {
+      const on = dot.dataset.tint === next;
+      dot.classList.toggle('active', on);
+      dot.setAttribute('aria-pressed', String(on));
+    });
+    try { localStorage.setItem('bbs-opalite-tint', next); } catch {}
+  };
+  applyTint(localStorage.getItem('bbs-opalite-tint') || 'jadeite');
+  document.querySelectorAll('.bbs-tint-dot').forEach(dot => dot.addEventListener('click', () => applyTint(dot.dataset.tint)));
   const m = document.getElementById('motion');
   const run = () => { m.classList.remove('go'); void m.offsetWidth; m.classList.add('go'); setTimeout(() => m.classList.remove('go'), 1600); };
   document.getElementById('play').addEventListener('click', run);

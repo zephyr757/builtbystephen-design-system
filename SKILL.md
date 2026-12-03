@@ -17,30 +17,51 @@
 
 ## 3 — Component recipes
 
-### Glass card
+### Glass card (Tier 1 · Planar architectural glass)
 ```css
 .bbs-card {
-  background: var(--bbs-surface);
+  background: var(--bbs-glass-pane-bg);
   backdrop-filter: blur(var(--bbs-blur-strong));
-  border: 1px solid var(--bbs-border);
+  border: 1px solid var(--bbs-glass-pane-border);
   border-radius: var(--bbs-radius-xl);
   padding: var(--bbs-space-7);
-  box-shadow: var(--bbs-shadow-card);
+  box-shadow: var(--bbs-glass-pane-shadow);
 }
 ```
 
-### Primary CTA
+### Primary CTA (Tier 2 · Domed cabochon glass)
 ```css
 .bbs-cta {
-  background: var(--bbs-primary);
-  color: var(--bbs-primary-ink);
+  position: relative;
+  overflow: hidden;
+  background: var(--bbs-glass-primary-bg);
+  color: var(--bbs-glass-primary-ink);
+  border: 1px solid var(--bbs-glass-primary-border);
   padding: var(--bbs-space-4) var(--bbs-space-6);
   border-radius: var(--bbs-radius-pill);
   font-weight: var(--bbs-weight-emphasis);
-  box-shadow: var(--bbs-shadow-cta);
-  transition: transform var(--bbs-transition-fast);
+  box-shadow: var(--bbs-glass-primary-shadow);
+  transition: transform 0.2s var(--bbs-spring), box-shadow var(--bbs-transition-fast);
 }
-.bbs-cta:hover { transform: translateY(-4px) scale(1.02); }
+.bbs-cta::before {
+  content: '';
+  position: absolute;
+  inset: 2px 12px auto 12px;
+  height: 44%;
+  border-radius: var(--bbs-radius-pill);
+  background: var(--bbs-glass-specular);
+  pointer-events: none;
+}
+.bbs-cta:hover { transform: translateY(-3px) scale(1.02); }
+```
+
+### Floating glass dock (built-in primitive)
+```html
+<div class="bbs-dock" role="toolbar" aria-label="Quick actions">
+  <button class="bbs-dock-icon active" aria-label="Home">…</button>
+  <button class="bbs-dock-icon" aria-label="Notes">…</button>
+  <a class="bbs-dock-cta" href="#connect">Connect Now</a>
+</div>
 ```
 
 ### Chip / pill
@@ -107,6 +128,24 @@ addEventListener('keydown', (e) => {
     e.preventDefault();
     document.getElementById('theme-toggle')?.click();
   }
+});
+
+// Optional Opalite glass tint picker (active only in .theme-opalite; --bbs-heart stays Jadeite)
+const TINT_KEY = 'bbs-opalite-tint';
+const TINTS = ['jadeite', 'pink', 'celestite'];
+const applyTint = (tint) => {
+  const next = TINTS.includes(tint) ? tint : 'jadeite';
+  body.dataset.opaliteTint = next;
+  document.querySelectorAll('.bbs-tint-dot').forEach((dot) => {
+    const on = dot.dataset.tint === next;
+    dot.classList.toggle('active', on);
+    dot.setAttribute('aria-pressed', String(on));
+  });
+  try { localStorage.setItem(TINT_KEY, next); } catch {}
+};
+applyTint(localStorage.getItem(TINT_KEY) || 'jadeite');
+document.querySelectorAll('.bbs-tint-dot').forEach((dot) => {
+  dot.addEventListener('click', () => applyTint(dot.dataset.tint));
 });
 ```
 
